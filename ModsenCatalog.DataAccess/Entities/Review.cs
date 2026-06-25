@@ -1,8 +1,7 @@
 ﻿namespace ModsenCatalog.DataAccess.Entities
 {
-    public class Review
+    public class Review : BaseEntity
     {
-        public Guid Id { get; set; }
         public int Rating { get; set; }
         public string Comment { get; set; } = string.Empty;
         public Guid UserId { get; set; }

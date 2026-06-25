@@ -12,45 +12,50 @@ public class EventPublisher
     public event Action<UserLoggedInEvent>? UserLoggedIn;
     public event Action<CategoryDeletedEvent>? CategoryDeleted;
 
+    private void Publish<TEvent>(Action<TEvent>? eventHandler, TEvent eventData)
+    {
+        eventHandler?.Invoke(eventData);
+    }
+
     public void PublishPriceChanged(string name, decimal oldPrice, decimal newPrice)
     {
         var priceChangedEvent = new PriceChangedEvent(name, oldPrice, newPrice);
-        PriceChanged?.Invoke(priceChangedEvent);
+        Publish(PriceChanged, priceChangedEvent);
     }
 
     public void PublishProductDeleted(string name)
     {
         var productDeletedEvent = new ProductDeletedEvent(name);
-        ProductDeleted?.Invoke(productDeletedEvent);
+        Publish(ProductDeleted, productDeletedEvent);
     }
 
     public void PublishReviewAdded()
     {
         var reviewEvent = new ReviewEvent("Спасибо за отзыв!");
-        ReviewAdded?.Invoke(reviewEvent);
+        Publish(ReviewAdded, reviewEvent);
     }
 
     public void PublishReviewDeleted()
     {
         var reviewEvent = new ReviewEvent("Ваш отзыв удален");
-        ReviewDeleted?.Invoke(reviewEvent);
+        Publish(ReviewDeleted, reviewEvent);
     }
 
     public void PublishUserRoleChanged(string username, string oldRole, string newRole)
     {
         var userRoleChangedEvent = new UserRoleChangedEvent(username, oldRole, newRole);
-        UserRoleChanged?.Invoke(userRoleChangedEvent);
+        Publish(UserRoleChanged, userRoleChangedEvent);
     }
 
     public void PublishUserLoggedIn(string username)
     {
         var userLoggedInEvent = new UserLoggedInEvent(username);
-        UserLoggedIn?.Invoke(userLoggedInEvent);
+        Publish(UserLoggedIn, userLoggedInEvent);
     }
 
     public void PublishCategoryDeleted(string name)
     {
         var categoryDeletedEvent = new CategoryDeletedEvent(name);
-        CategoryDeleted?.Invoke(categoryDeletedEvent);
+        Publish(CategoryDeleted, categoryDeletedEvent);
     }
 }
